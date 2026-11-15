@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "updated_on": "2026-11-14",
+  "notice": "Perfis heurísticos para roteamento; não são resultados de benchmark. Disponibilidade depende de conta, região e permissões.",
+  "models": [
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "api_id": "gpt-6-luna",
+      "tier": "economy",
+      "cost_band": 1,
+      "latency_band": 1,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "extraction",
+        "communication",
+        "general",
+        "automation",
+        "sales",
+        "calendar"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "structured_output"
+      ],
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "documentation": "https://platform.openai.com/docs/models"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "provider": "openai",
+      "api_id": "gpt-6.1-sol",
+      "tier": "balanced",
+      "cost_band": 3,
+      "latency_band": 2,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "code",
+        "architecture",
+        "automation",
+        "general",
+        "communication",
+        "sales",
+        "calendar"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "structured_output",
+        "image"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "documentation": "https://platform.openai.com/docs/models"
+    },
+    {
+      "id": "gpt-6-astra",
+      "provider": "openai",
+      "api_id": "gpt-6-astra",
+      "tier": "frontier",
+      "cost_band": 5,
+      "latency_band": 4,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "code",
+        "architecture",
+        "security",
+        "analysis"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "structured_output",
+        "image"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "documentation": "https://platform.openai.com/docs/models"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "api_id": "claude-haiku-5-5",
+      "tier": "economy",
+      "cost_band": 1,
+      "latency_band": 1,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "extraction",
+        "communication",
+        "general",
+        "automation",
+        "sales",
+        "calendar"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "image"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "documentation": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "api_id": "claude-sonnet-5-5",
+      "tier": "balanced",
+      "cost_band": 3,
+      "latency_band": 2,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "code",
+        "architecture",
+        "automation",
+        "general",
+        "analysis",
+        "communication",
+        "sales",
+        "calendar"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "image"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "documentation": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "provider": "anthropic",
+      "api_id": "claude-opus-5-5",
+      "tier": "frontier",
+      "cost_band": 4,
+      "latency_band": 3,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "code",
+        "architecture",
+        "security",
+        "analysis"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "image"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "documentation": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "google",
+      "api_id": "gemini-3.8-flash",
+      "tier": "balanced",
+      "cost_band": 2,
+      "latency_band": 2,
+      "channels": [
+        "api",
+        "development"
+      ],
+      "domains": [
+        "code",
+        "automation",
+        "general",
+        "analysis",
+        "extraction",
+        "sales",
+        "calendar"
+      ],
+      "capabilities": [
+        "text",
+        "tools",
+        "image"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "documentation": "https://ai.google.dev/gemini-api/docs/models"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Testes LIR
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Executar testes
+        run: node --test tests/*.test.mjs
+      - name: Verificar CLI
+        run: node scripts/decide.mjs --task 'Implemente testes de integração' --agent developer --environment development > /dev/null

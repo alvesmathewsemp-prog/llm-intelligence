@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "confirmed_api_models": [],
+  "confirmed_native_executors": [],
+  "comment": "Esta lista começa vazia. Adicione APENAS modelos testados no seu gateway. A confirmação não armazena chaves nem autentica assinaturas."
+}

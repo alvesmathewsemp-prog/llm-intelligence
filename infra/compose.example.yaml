@@ -1,0 +1,18 @@
+# Opcional para teste. Não inclui LiteLLM/Postgres; esta é a API de decisão.
+# Execute com LIR_API_TOKEN forte, de ambiente privado. NÃO publique a porta.
+services:
+  lir-api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment:
+      LIR_HOST: 0.0.0.0
+      LIR_PORT: '8787'
+      LIR_API_TOKEN: ${LIR_API_TOKEN:?defina LIR_API_TOKEN}
+    ports:
+      - '127.0.0.1:8787:8787'
+    volumes:
+      - lir-data:/app/data
+    restart: unless-stopped
+volumes:
+  lir-data:

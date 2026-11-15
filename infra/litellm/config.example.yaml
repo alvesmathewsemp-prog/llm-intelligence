@@ -1,0 +1,25 @@
+# Exemplo ilustrativo para o LiteLLM. IDs e parâmetros devem ser validados no
+# gateway instalado antes de habilitar chamadas. NÃO há credenciais aqui.
+model_list:
+  - model_name: lir-economico
+    litellm_params:
+      model: openai/gpt-6-luna
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: lir-equilibrado
+    litellm_params:
+      model: openai/gpt-6.1-sol
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: lir-claude
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: lir-gemini
+    litellm_params:
+      model: gemini/gemini-3.8-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+# Para chaves virtuais e limites de gastos reais, conecte PostgreSQL e configure
+# limites pelo painel ou API de gerenciamento. Sem banco, orçamento NÃO é garantido.

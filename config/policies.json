@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "defaults": {
+    "require_preflight": true,
+    "require_verification": true,
+    "max_candidates": 4,
+    "requires_approval_for_external_write": true,
+    "forbid_subscription_token_reuse": true,
+    "max_task_chars": 10000,
+    "scoring_weights": {
+      "quality": 0.54,
+      "cost": 0.27,
+      "latency": 0.19
+    }
+  },
+  "agents": {
+    "generic": {
+      "domains": [
+        "general",
+        "code",
+        "architecture",
+        "automation",
+        "security",
+        "analysis",
+        "communication",
+        "extraction",
+        "sales",
+        "calendar"
+      ],
+      "allowed_providers": [
+        "openai",
+        "anthropic",
+        "google"
+      ]
+    },
+    "developer": {
+      "domains": [
+        "general",
+        "code",
+        "architecture",
+        "automation",
+        "security",
+        "analysis",
+        "extraction"
+      ],
+      "allowed_providers": [
+        "openai",
+        "anthropic",
+        "google"
+      ]
+    },
+    "sofia": {
+      "domains": [
+        "general",
+        "communication",
+        "extraction",
+        "analysis",
+        "calendar"
+      ],
+      "allowed_providers": [
+        "openai",
+        "anthropic",
+        "google"
+      ],
+      "always_approve": [
+        "calendar_write",
+        "email_send"
+      ]
+    },
+    "hermes_sales": {
+      "domains": [
+        "general",
+        "communication",
+        "extraction",
+        "analysis",
+        "automation",
+        "sales"
+      ],
+      "allowed_providers": [
+        "openai",
+        "anthropic",
+        "google"
+      ],
+      "always_approve": [
+        "mass_messaging",
+        "payments"
+      ]
+    }
+  }
+}
