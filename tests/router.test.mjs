@@ -60,3 +60,32 @@ test('não permite execução automática de envio externo',()=>{
   const result=route({task:'Envie este e-mail para todos os clientes',agent:'generic'});
   assert.equal(result.requires_approval,true);
 });
+
+
+test('sistema completo com autenticação, Next.js e PostgreSQL exige capacidade avançada',()=>{
+  const result=route({task:'Crie um sistema de autenticação completo com Next.js e PostgreSQL',agent:'developer',environment:'development'});
+  assert.equal(result.classification.domain,'code');
+  assert.equal(result.classification.complexity,'high');
+  assert.equal(result.classification.risk,'medium');
+  assert.ok(result.classification.required_capabilities.includes('tools'));
+  assert.equal(result.recommendation.effort,'high');
+  assert.ok(result.recommendation.rationale.includes('AUTH_SYSTEM_BUILD'));
+  assert.ok(result.verification.some(v=>v.includes('autorização')));
+  const model=registry.models.find(m=>m.id===result.recommendation.model_id);
+  assert.equal(model.tier,'frontier');
+});
+test('implementação de autenticação envolvendo banco exige revisão de segurança',()=>{
+  const result=route({task:'Implemente login com sessões e PostgreSQL no backend',agent:'developer'});
+  assert.equal(result.classification.risk,'medium');
+  assert.equal(result.classification.complexity,'high');
+});
+test('correção simples de interface não escala para modelo avançado',()=>{
+  const result=route({task:'Corrija um bug no React',agent:'developer'});
+  assert.equal(result.classification.complexity,'low');
+  assert.equal(result.classification.risk,'low');
+});
+test('usuário não consegue reduzir o risco detectado no sistema de autenticação',()=>{
+  const result=route({task:'Crie um sistema de autenticação completo com Next.js e PostgreSQL',agent:'developer',requirements:{risk:'low',complexity:'low'}});
+  assert.equal(result.classification.risk,'medium');
+  assert.equal(result.classification.complexity,'high');
+});
