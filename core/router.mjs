@@ -14,6 +14,24 @@ const DOMAIN_SIGNALS = [
 ];
 const HIGH_SIGNALS = /complex|cr[ií]tic|grande escala|alta disponibilidade|produ[çc][ãa]o|do zero|multiagente|multi-agent|migra[çc][ãa]o|vulnerab|refatora[çc][ãa]o|auditoria/i;
 const MEDIUM_SIGNALS = /implementar|implemente|integrar|integre|desenvolv|construir|criar (um|uma) (sistema|api|bot)|automa[çc][ãa]o|banco de dados/i;
+// Compound task signals: isolated keyword hits are insufficient to estimate engineering complexity.
+const BUILD_INTENT = /\b(?:crie|criar|construa|construir|desenvolva|desenvolver|implemente|implementar|monte|montar|configure|configurar)\b/i;
+const AUTH_SCOPE = /autentica[çc][ãa]o|authentication|authorization|autoriza[çc][ãa]o|oauth|login|sess[aã]o|session|jwt|credenciais|passwords?|senhas?|better[ -]?auth/i;
+const APP_SCOPE = /(?:sistema|aplica[çc][ãa]o|plataforma|api)\s+(?:completo|completa|de|com)\b|ponta[ -]a[ -]ponta|end[ -]to[ -]end|full[ -]?stack|\bcomplet[oa]\b/i;
+const BACKEND_SCOPE = /postgres(?:ql)?|mongo(?:db)?|mysql|mariadb|sqlite|banco de dados|backend|better[ -]?auth|supabase|\bapi\b/i;
+const FRONTEND_SCOPE = /next\.?js|react|vue|angular|svelte|frontend|typescript/i;
+
+function isSystemBuild(task) {
+  return BUILD_INTENT.test(task) && APP_SCOPE.test(task) && BACKEND_SCOPE.test(task) && FRONTEND_SCOPE.test(task);
+}
+function isAuthSystemBuild(task) {
+  return BUILD_INTENT.test(task) && AUTH_SCOPE.test(task)
+    && (APP_SCOPE.test(task) || (BACKEND_SCOPE.test(task) && FRONTEND_SCOPE.test(task)));
+}
+function isSecuritySensitiveBuild(task) {
+  return BUILD_INTENT.test(task) && AUTH_SCOPE.test(task)
+    && (BACKEND_SCOPE.test(task) || APP_SCOPE.test(task));
+}
 const EXTERNAL_WRITE = /envi(e|ar)|publica(r|ção)|agend(e|ar)|exclu(a|ir)|delet(a|e|ar)|apagar|deploy|pagamento|transfer(ir|[êe]ncia)|modificar (o|a) banco|alterar (dados|registros)|criar evento|emitir cobran[çc]a/i;
 const DESTRUCTIVE = /deletar|excluir|drop table|truncate|rm\s+-rf|apag(ar|ue) (tudo|todos|registros)|destruir|remover (banco|dados)|produ[çc][ãa]o|deploy/i;
 
@@ -21,8 +39,8 @@ export function classify(task, extra={}) {
   const text = task.normalize("NFC");
   const domain = DOMAIN_SIGNALS.find(([,rx])=>rx.test(text))?.[0] || "general";
   const levels={low:0,medium:1,high:2};
-  const complexityDetected = HIGH_SIGNALS.test(text) || text.length>1100 ? "high" : MEDIUM_SIGNALS.test(text) || text.length>250 ? "medium" : "low";
-  const riskDetected = DESTRUCTIVE.test(text) ? "high" : EXTERNAL_WRITE.test(text) ? "medium" : "low";
+  const complexityDetected = HIGH_SIGNALS.test(text) || isSystemBuild(text) || isAuthSystemBuild(text) || text.length>1100 ? "high" : MEDIUM_SIGNALS.test(text) || text.length>250 ? "medium" : "low";
+  const riskDetected = DESTRUCTIVE.test(text) ? "high" : EXTERNAL_WRITE.test(text) || isSecuritySensitiveBuild(text) ? "medium" : "low";
   if(extra.complexity && !(extra.complexity in levels)) throw new Error("complexity inválida");
   if(extra.risk && !(extra.risk in levels)) throw new Error("risk inválido");
   const complexity = extra.complexity && levels[extra.complexity]>levels[complexityDetected] ? extra.complexity : complexityDetected;
@@ -30,7 +48,7 @@ export function classify(task, extra={}) {
   const externalWrite = EXTERNAL_WRITE.test(text) || extra.external_write===true;
   const requiredCapabilities = new Set(extra.required_capabilities || ["text"]);
   if (/imagem|image|screenshot|print|foto|visual|tela/i.test(text)) requiredCapabilities.add("image");
-  if (/usar ferramentas|function call|webhook|n8n|execute|terminal|integr|consultar api|banco de dados/i.test(text)) requiredCapabilities.add("tools");
+  if (/usar ferramentas|function call|webhook|n8n|execute|terminal|integr|consultar api|banco de dados|postgres(?:ql)?|mongodb?|mysql/i.test(text) || isAuthSystemBuild(text) || isSystemBuild(text)) requiredCapabilities.add("tools");
   return {domain, complexity, risk, external_write:externalWrite, required_capabilities:[...requiredCapabilities]};
 }
 
@@ -96,12 +114,12 @@ export function decide(input, registry, policy, runtime={}) {
     compatibility:"catalog_verified_not_account_verified",
     ready_to_delegate:confirmed && !requiredApproval,
     score_heuristic:chosen.evaluation.priority,
-    rationale:[`DOMAIN_${parsed.domain.toUpperCase()}`,`COMPLEXITY_${parsed.complexity.toUpperCase()}`,`TIER_${chosen.tier.toUpperCase()}`]
+    rationale:[`DOMAIN_${parsed.domain.toUpperCase()}`,`COMPLEXITY_${parsed.complexity.toUpperCase()}`,`TIER_${chosen.tier.toUpperCase()}`,...(isAuthSystemBuild(task)?["AUTH_SYSTEM_BUILD"]:[])]
   };
   return {...base,status:"recommended",requires_approval:requiredApproval,
     reason_codes:[...recommendation.rationale,...(confirmed?[]:["ACCOUNT_OR_GATEWAY_NOT_VERIFIED"]),...(requiredApproval?["APPROVAL_REQUIRED"]:[])],
     recommendation,alternatives:candidates.slice(1, policy.defaults.max_candidates).map(m=>({model_id:m.id,provider:m.provider,score_heuristic:m.evaluation.priority})),
-    verification:["validar resultado com critérios objetivos",...(parsed.domain==="code" || parsed.domain==="architecture" || parsed.domain==="security"?["executar testes e revisar diffs"]:[])],
+    verification:["validar resultado com critérios objetivos",...(parsed.domain==="code" || parsed.domain==="architecture" || parsed.domain==="security"?["executar testes e revisar diffs"]:[]),...(isAuthSystemBuild(task)?["testar autenticação, autorização, sessões e proteção de credenciais"]:[])],
     note:"score_heuristic é uma prioridade de roteamento, NÃO uma probabilidade de sucesso nem benchmark medido."
   };
 }
