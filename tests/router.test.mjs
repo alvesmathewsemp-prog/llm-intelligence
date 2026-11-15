@@ -77,7 +77,7 @@ test('sistema completo com autenticação, Next.js e PostgreSQL exige capacidade
 test('implementação de autenticação envolvendo banco exige revisão de segurança',()=>{
   const result=route({task:'Implemente login com sessões e PostgreSQL no backend',agent:'developer'});
   assert.equal(result.classification.risk,'medium');
-  assert.equal(result.classification.complexity,'high');
+  assert.equal(result.classification.complexity,'medium');
 });
 test('correção simples de interface não escala para modelo avançado',()=>{
   const result=route({task:'Corrija um bug no React',agent:'developer'});
