@@ -89,3 +89,15 @@ test('usuário não consegue reduzir o risco detectado no sistema de autenticaç
   assert.equal(result.classification.risk,'medium');
   assert.equal(result.classification.complexity,'high');
 });
+
+test('English authentication builds receive the same review as Portuguese builds',()=>{
+  const result=route({task:'Build a full-stack authentication system with Next.js and PostgreSQL',agent:'developer'});
+  assert.equal(result.classification.complexity,'high');
+  assert.equal(result.classification.risk,'medium');
+  assert.equal(result.executed,false);
+});
+test('an explicit external write requires approval even without a keyword',()=>{
+  const result=route({task:'Send a welcome email',requirements:{external_write:true}});
+  assert.equal(result.requires_approval,true);
+  assert.equal(result.recommendation.ready_to_delegate,false);
+});

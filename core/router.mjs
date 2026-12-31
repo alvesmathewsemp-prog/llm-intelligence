@@ -13,11 +13,11 @@ const DOMAIN_SIGNALS = [
   ["analysis", /an[aá]lis(e|ar)|estudo|pesquisa|comparar|indicador|performance|benchmark|relat[oó]rio/i]
 ];
 const HIGH_SIGNALS = /complex|cr[ií]tic|grande escala|alta disponibilidade|produ[çc][ãa]o|do zero|multiagente|multi-agent|migra[çc][ãa]o|vulnerab|refatora[çc][ãa]o|auditoria/i;
-const MEDIUM_SIGNALS = /implementar|implemente|integrar|integre|desenvolv|construir|criar (um|uma) (sistema|api|bot)|automa[çc][ãa]o|banco de dados/i;
+const MEDIUM_SIGNALS = /\b(?:implement|build|create|develop|configure)\b|implementar|implemente|integrar|integre|desenvolv|construir|criar (um|uma) (sistema|api|bot)|automa[çc][ãa]o|banco de dados/i;
 // Compound task signals: isolated keyword hits are insufficient to estimate engineering complexity.
-const BUILD_INTENT = /\b(?:crie|criar|construa|construir|desenvolva|desenvolver|implemente|implementar|monte|montar|configure|configurar)\b/i;
+const BUILD_INTENT = /\b(?:implement|build|create|develop|configure|crie|criar|construa|construir|desenvolva|desenvolver|implemente|implementar|monte|montar|configure|configurar)\b/i;
 const AUTH_SCOPE = /autentica[çc][ãa]o|authentication|authorization|autoriza[çc][ãa]o|oauth|login|sess[aã]o|session|jwt|credenciais|passwords?|senhas?|better[ -]?auth/i;
-const APP_SCOPE = /(?:sistema|aplica[çc][ãa]o|plataforma|api)\s+(?:completo|completa|de|com)\b|ponta[ -]a[ -]ponta|end[ -]to[ -]end|full[ -]?stack|\bcomplet[oa]\b/i;
+const APP_SCOPE = /\bcomplete (?:system|app|authentication)|(?:sistema|aplica[çc][ãa]o|plataforma|api)\s+(?:completo|completa|de|com)\b|ponta[ -]a[ -]ponta|end[ -]to[ -]end|full[ -]?stack|\bcomplet[oa]\b/i;
 const BACKEND_SCOPE = /postgres(?:ql)?|mongo(?:db)?|mysql|mariadb|sqlite|banco de dados|backend|better[ -]?auth|supabase|\bapi\b/i;
 const FRONTEND_SCOPE = /next\.?js|react|vue|angular|svelte|frontend|typescript/i;
 

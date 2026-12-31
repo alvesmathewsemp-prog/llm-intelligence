@@ -1,4 +1,4 @@
-name: Testes LIR
+name: CI
 
 on:
   push:
@@ -11,14 +11,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Node.js 22
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Executar testes
+          node-version: ${{ matrix.node }}
+      - name: Run offline tests
         run: node --test tests/*.test.mjs
-      - name: Verificar CLI
+      - name: Smoke test CLI
         run: node scripts/decide.mjs --task 'Implemente testes de integração' --agent developer --environment development > /dev/null
